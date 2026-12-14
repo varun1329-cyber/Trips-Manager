@@ -30,7 +30,7 @@ FACTS
     <meta name="description" content="Trips-Manager is a private travel planner and multi-currency expense tracker for iPhone. Plan trips, keep a budget, log spending in any currency and export a full PDF report. Your data stays on your phone.">
     <meta name="author" content="Varun Patel">
     <title>Trips-Manager - Private Travel Planner for iPhone</title>
-    <link rel="icon" href="./assets/trips-manager-icon.webp" type="image/webp">
+    <link rel="icon" href="./assets/AppIcon.jpeg" type="image/jpeg">
     <style>
         /* 1. TOKENS - the app's own Sunshine theme */
         :root {
@@ -184,7 +184,7 @@ FACTS
             border: 1px solid rgba(255, 255, 255, 0.25);
             box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16), 0 18px 40px rgba(36, 80, 96, 0.28);
         }
-        .phone-screen { overflow: hidden; border-radius: 1.75rem; background: #fdf7ec; aspect-ratio: 736 / 1600; }
+        .phone-screen { overflow: hidden; border-radius: 1.75rem; background: #fdf7ec; aspect-ratio: 1206 / 2622; }
         .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
         .art-caption { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.74rem; text-align: center; }
 
@@ -321,6 +321,23 @@ FACTS
         .closing-card h2 { margin-block-start: 0.2rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
         .closing-card p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.86rem; }
 
+        /* back to top */
+        .to-top {
+            position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 25;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            min-height: 2.6rem; padding: 0.5rem 0.9rem;
+            border: 1px solid var(--border); border-radius: 999px;
+            background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(36, 80, 96, 0.16);
+            color: var(--accent-strong); font-size: 0.78rem; font-weight: 650;
+            transition: background-color 0.2s, transform 0.15s;
+            padding-block-end: max(0.5rem, env(safe-area-inset-bottom));
+        }
+        .to-top:hover { background: var(--accent-tint); }
+        .to-top:active { transform: scale(0.96); }
+        .to-top svg { width: 1rem; height: 1rem; }
+
         /* footer */
         .site-footer { padding-block: 1.5rem; border-block-start: 1px solid var(--border); }
         .footer-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.77rem; }
@@ -377,13 +394,13 @@ FACTS
     </style>
 </head>
 
-<body>
+<body id="top">
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
         <div class="wrap header-in">
             <a class="brand" href="./index.html" aria-label="Trips-Manager home">
-                <img src="./assets/trips-manager-icon.webp" alt="" width="44" height="44">
+                <img src="./assets/AppIcon.jpeg" alt="" width="44" height="44">
                 <span>
                     <span class="brand-name">Trips-Manager</span>
                     <span class="brand-role">Travel planner for iPhone</span>
@@ -391,6 +408,7 @@ FACTS
             </a>
 
             <nav class="site-nav" aria-label="Sections">
+                <a href="./index.html">Home</a>
                 <a href="#features">Features</a>
                 <a href="#screens">Screens</a>
                 <a href="#privacy">Privacy</a>
@@ -431,7 +449,7 @@ FACTS
                     </figure>
                     <div class="phone" aria-hidden="true">
                         <div class="phone-screen">
-                            <img src="./assets/trips-manager-home.webp" alt="" width="736" height="1600">
+                            <img src="./assets/Home%20%C2%B7%20All%20Scenarios%20(Light).png" alt="" width="1206" height="2622">
                         </div>
                     </div>
                     <p class="art-caption">The home screen shows one trip card at a time, with budget progress and spending on the card.</p>
@@ -518,7 +536,7 @@ FACTS
                         <figure>
                             <div class="phone" style="width:min(17rem,68vw);margin:0;">
                                 <div class="phone-screen">
-                                    <img src="./assets/trips-manager-home.webp" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="736" height="1600" loading="lazy">
+                                    <img src="./assets/Home%20%C2%B7%20All%20Scenarios%20(Light).png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
                                 </div>
                             </div>
                             <p class="art-caption">Home, with a trip in its grace day.</p>
@@ -680,10 +698,17 @@ FACTS
         </div>
     </main>
 
+    <a class="to-top" href="#top" aria-label="Back to the top of this page">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></svg>
+        <span>Top</span>
+    </a>
+
     <footer class="site-footer">
         <div class="wrap footer-in">
             <p>&copy; 2026 Varun Patel &middot; Independent iOS Developer</p>
             <p>
+                <a href="./index.html">Home</a> &middot;
+                <a href="#top">Back to top</a> &middot;
                 <a href="mailto:varun1329@icloud.com">Email</a> &middot;
                 <a href="https://trips-manager-support-29cxgj.freebuff.site/support">Support</a> &middot;
                 <a href="https://trips-manager-support-29cxgj.freebuff.site/privacy">Privacy</a>
