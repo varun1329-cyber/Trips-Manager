@@ -299,6 +299,25 @@ LAYOUT NOTE
         }
         .screens-list h3 { font-size: 0.93rem; font-weight: 700; }
         .screens-list p { margin-block-start: 0.15rem; color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
+        .screens-list button.screen-card {
+            width: 100%; text-align: left; font: inherit; color: inherit;
+            cursor: pointer; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+        .screens-list button.screen-card:hover {
+            border-color: rgba(47, 100, 120, 0.35);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .screens-list button.screen-card[aria-pressed="true"] {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(47, 100, 120, 0.11), rgba(255, 255, 255, 0.94));
+            box-shadow: 0 8px 24px rgba(36, 80, 96, 0.12);
+        }
+        .screens-list button.screen-card[aria-pressed="true"] .mark {
+            background: var(--accent);
+            color: #fff;
+        }
+        .phone-screen img { transition: opacity 0.18s ease; }
+        .phone-screen img.is-switching { opacity: 0.25; }
 
         /* steps */
         .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 0.8rem; counter-reset: step; }
@@ -468,17 +487,17 @@ LAYOUT NOTE
             .feature p, .honest-grid .feature p:not(.quote), .feature p.quote { display: none; }
             .tap-hint { display: flex; }
 
-            /* The screens: phone frame on the left, the four cards beside it */
-            .screens { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 0.7rem; align-items: center; }
-            .screens-visual { order: 0; max-width: none; margin: 0; }
-            .screens-visual .phone { width: 100% !important; max-width: 9rem; padding: 0.25rem; border-radius: 1.4rem; }
-            .screens-visual .phone-screen { border-radius: 1.15rem; }
-            .screens-visual .art-caption { margin-block-start: 0.5rem; font-size: 0.65rem; }
-            .screens-list { gap: 0.4rem; }
-            .screens-list li { grid-template-columns: 1.15rem minmax(0, 1fr); gap: 0.4rem; padding: 0.5rem 0.55rem; border-radius: 0.8rem; }
-            .screens-list .mark { width: 1.15rem; height: 1.15rem; font-size: 0.6rem; }
-            .screens-list h3 { font-size: 0.74rem; line-height: 1.25; }
-            .screens-list p { margin-block-start: 0.1rem; font-size: 0.66rem; line-height: 1.4; }
+            /* The screens: phone frame on the left, the five interactive cards beside it */
+            .screens { grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr); gap: 0.55rem; align-items: center; }
+            .screens-visual { order: 0; max-width: none; margin: 0; align-self: center; }
+            .screens-visual .phone { width: 100% !important; max-width: 6.6rem; padding: 0.2rem; border-radius: 1.15rem; }
+            .screens-visual .phone-screen { border-radius: 0.95rem; }
+            .screens-visual .art-caption { margin-block-start: 0.35rem; font-size: 0.58rem; line-height: 1.3; }
+            .screens-list { gap: 0.3rem; }
+            .screens-list li .screen-card { grid-template-columns: 1.05rem minmax(0, 1fr); gap: 0.35rem; padding: 0.38rem 0.45rem; border-radius: 0.7rem; }
+            .screens-list .mark { width: 1.05rem; height: 1.05rem; font-size: 0.56rem; }
+            .screens-list h3 { font-size: 0.69rem; line-height: 1.2; }
+            .screens-list p { margin-block-start: 0.08rem; font-size: 0.59rem; line-height: 1.28; }
 
             /* How it works: 2 x 2 */
             .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
@@ -575,10 +594,10 @@ LAYOUT NOTE
                 <div class="hero-visual">
                     <div class="phone" aria-hidden="true">
                         <div class="phone-screen">
-                            <img src="./Home_TripCard.png" alt="" width="1206" height="2622">
+                            <img src="./Launch.png" alt="Trips-Manager launch screen on iPhone" width="1206" height="2622">
                         </div>
                     </div>
-                    <p class="art-caption">The home screen shows one trip card at a time, with budget progress and spending on the card.</p>
+                    <p class="art-caption">Launch screen on iPhone, opening straight into your private travel planner.</p>
                 </div>
             </section>
 
@@ -663,29 +682,43 @@ LAYOUT NOTE
                         <figure>
                             <div class="phone" style="width:min(17rem,68vw);margin:0;">
                                 <div class="phone-screen">
-                                    <img src="./Home_TripCard.png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
+                                    <img id="screenPreviewImg" src="./Home_TripCard.png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
                                 </div>
                             </div>
-                            <p class="art-caption">Home, with a trip in its grace day.</p>
+                            <p id="screenPreviewCaption" class="art-caption">Home, with a trip in its grace day.</p>
                         </figure>
                     </div>
 
-                    <ul class="screens-list">
+                    <ul class="screens-list" role="group" aria-label="App screens">
                         <li>
-                            <span class="mark" aria-hidden="true">1</span>
-                            <div><h3>The trip you need now</h3><p>The card shows the place, the name, the dates and the state: upcoming, active, grace day or read only.</p></div>
+                            <button type="button" class="screen-card" aria-pressed="true" data-src="./Home_TripCard.png" data-caption="Home, with a trip in its grace day." data-alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses.">
+                                <span class="mark" aria-hidden="true">1</span>
+                                <div><h3>The trip you need now</h3><p>The card shows the place, the name, the dates and the state: upcoming, active, grace day or read only.</p></div>
+                            </button>
                         </li>
                         <li>
-                            <span class="mark" aria-hidden="true">2</span>
-                            <div><h3>Budget on the card</h3><p>A bar, a percentage and the amount left, in the trip currency. The spending total sits next to it in your home currency.</p></div>
+                            <button type="button" class="screen-card" aria-pressed="false" data-src="./TripDetails.png" data-caption="Trip details, budget progress and daily plans." data-alt="Trips-Manager trip details screen showing budget progress, remaining balance and expense ledger.">
+                                <span class="mark" aria-hidden="true">2</span>
+                                <div><h3>Trip details, plans &amp; expenses</h3><p>See dates, checklist items, daily plans and logged expenses together inside one trip.</p></div>
+                            </button>
                         </li>
                         <li>
-                            <span class="mark" aria-hidden="true">3</span>
-                            <div><h3>Home, Past Trips, Profile, Search</h3><p>Past Trips keeps finished trips. Profile holds every setting. Search looks through the trip name and the place.</p></div>
+                            <button type="button" class="screen-card" aria-pressed="false" data-src="./ExpeseBreakDown.png" data-caption="Budget progress, remaining balance and spending breakdown." data-alt="Trips-Manager expense breakdown screen summarizing spending by currency and category.">
+                                <span class="mark" aria-hidden="true">3</span>
+                                <div><h3>Budget on the card &amp; breakdown</h3><p>A bar, a percentage and the amount left, in the trip currency. The spending total sits next to it in your home currency.</p></div>
+                            </button>
                         </li>
                         <li>
-                            <span class="mark" aria-hidden="true">4</span>
-                            <div><h3>Honest empty screens</h3><p>With no trips, Home says so and points to Settings, then Data Management, then Import via PDF. When every trip is finished, Home says there is nothing upcoming and offers the Past Trips tab.</p></div>
+                            <button type="button" class="screen-card" aria-pressed="false" data-src="./PastTrips.png" data-caption="Past Trips keeps finished trips in one place." data-alt="Trips-Manager Past Trips screen listing completed and read-only trips.">
+                                <span class="mark" aria-hidden="true">4</span>
+                                <div><h3>Past Trips</h3><p>Past Trips keeps finished trips and final summaries ready whenever you want to revisit an earlier record.</p></div>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="false" data-src="./Profile.png" data-caption="Profile &amp; settings; Search finds trips by name or place." data-alt="Trips-Manager Profile screen with home currency, reminders, data management and search.">
+                                <span class="mark" aria-hidden="true">5</span>
+                                <div><h3>Profile &amp; settings</h3><p>Profile holds every setting, from home currency to PDF export. Search looks through the trip name and the place.</p></div>
+                            </button>
                         </li>
                     </ul>
                 </div>
@@ -923,6 +956,50 @@ LAYOUT NOTE
             modal.addEventListener('click', function (e) { if (!e.target.closest('.modal-panel')) closeModal(); });
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
             if (mq.addEventListener) mq.addEventListener('change', function () { if (!mq.matches) closeModal(); });
+        })();
+    </script>
+
+    <script>
+        /* Interactive screen switcher for #screens */
+        (function () {
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.screens-list .screen-card'));
+            var img = document.getElementById('screenPreviewImg');
+            var caption = document.getElementById('screenPreviewCaption');
+            if (!cards.length || !img || !caption) return;
+
+            var switchTimer = null;
+
+            function selectScreen(card) {
+                var nextSrc = card.getAttribute('data-src');
+                var nextAlt = card.getAttribute('data-alt') || '';
+                var nextCaption = card.getAttribute('data-caption') || '';
+
+                cards.forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', btn === card ? 'true' : 'false');
+                });
+
+                caption.textContent = nextCaption;
+                img.alt = nextAlt;
+
+                if (!nextSrc || img.getAttribute('src') === nextSrc) return;
+
+                clearTimeout(switchTimer);
+                img.classList.add('is-switching');
+                switchTimer = setTimeout(function () {
+                    img.setAttribute('src', nextSrc);
+                    img.classList.remove('is-switching');
+                }, 90);
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () { selectScreen(card); });
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectScreen(card);
+                    }
+                });
+            });
         })();
     </script>
 </body>
