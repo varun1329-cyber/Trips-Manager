@@ -1,33 +1,42 @@
 <!DOCTYPE html>
-<!--
-===============================================================================
-PROJECT : Trips-Manager — iOS app showcase
-FILE    : Trips-Manager.html
-AUTHOR  : Varun Patel
-CONTENT : Written from README.md, Project_Doc.md and AppStoreInfo.md for
-          Trips-Manager 1.0 (build 1.0). No App Store download link is invented.
-NAV     : Home returns to index.html#tripsManagerProject.
-ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
-          ./Trips-ManagerHomePage.webp    (tall home screenshot)
-===============================================================================
--->
 <html lang="en">
 <head>
+<!--
+==============================================================================
+PROJECT : Trips-Manager - App website
+FILE    : website/index.html  (single file: HTML + CSS, no build step)
+AUTHOR  : Varun Patel
+
+WHAT THIS PAGE IS
+  The public website for the Trips-Manager iPhone app. It follows the app's own
+  Sunshine theme: warm paper background, teal accent, and the gold, rose, sky and
+  meadow wash that every screen in the app uses. The app has one theme, so this
+  page has one theme too and does not switch with the device setting.
+
+ASSETS
+  ./assets/trips-manager-icon.webp   square app icon
+  ./assets/trips-manager-hero.webp   globe, plane, money and route art
+  ./assets/trips-manager-home.webp   home screen, tall screenshot
+
+FACTS
+  Taken from README.md, Project_Doc.md and AppStoreInfo.md for 1.0 (build 1.0).
+  No App Store download link is invented: there is no listing URL yet.
+==============================================================================
+-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fffbf3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#171a1e" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="Trips-Manager is a private, local-first travel planner and multi-currency expense tracker for iPhone. Plan trips, track spending, keep a grace-day record and export PDF reports.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#fffbf3">
+    <meta name="description" content="Trips-Manager is a private travel planner and multi-currency expense tracker for iPhone. Plan trips, keep a budget, log spending in any currency and export a full PDF report. Your data stays on your phone.">
     <meta name="author" content="Varun Patel">
-    <title>Trips-Manager — Private Travel Planner for iPhone</title>
-    <link rel="icon" href="./Trips-ManagerIcon.webp" type="image/webp">
+    <title>Trips-Manager - Private Travel Planner for iPhone</title>
+    <link rel="icon" href="./assets/trips-manager-icon.webp" type="image/webp">
     <style>
-        /* 1. DESIGN TOKENS */
+        /* 1. TOKENS - the app's own Sunshine theme */
         :root {
-            color-scheme: light dark;
+            color-scheme: light;
             --page: #fffbf3;
-            --card: rgba(255, 255, 255, 0.82);
+            --card: rgba(255, 255, 255, 0.84);
             --card-solid: #ffffff;
             --text: #1d1d1f;
             --muted: #5d5d58;
@@ -44,22 +53,7 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
             --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --page: #171a1e;
-                --card: rgba(29, 35, 40, 0.82);
-                --card-solid: #1d2328;
-                --text: #f5f7f8;
-                --muted: #b8bdc0;
-                --accent: #8ec5e8;
-                --accent-strong: #a9d9f2;
-                --accent-tint: rgba(142, 197, 232, 0.13);
-                --border: rgba(255, 255, 255, 0.12);
-                --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 22px 60px rgba(0, 0, 0, 0.28);
-            }
-        }
-
-        /* 2. BASE AND PAGE SHELL */
+        /* 2. BASE */
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
@@ -69,27 +63,15 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
             color: var(--text);
             font: 400 1rem/1.6 var(--font);
             background:
-                radial-gradient(ellipse 55% 38% at 8% 2%, rgba(249, 220, 135, 0.54), transparent 70%),
-                radial-gradient(ellipse 48% 34% at 94% 8%, rgba(243, 181, 198, 0.48), transparent 70%),
-                radial-gradient(ellipse 55% 38% at 88% 95%, rgba(166, 217, 181, 0.38), transparent 72%),
-                radial-gradient(ellipse 50% 40% at 4% 92%, rgba(142, 197, 232, 0.34), transparent 72%),
+                radial-gradient(ellipse 55% 36% at 6% 0%, rgba(249, 220, 135, 0.50), transparent 70%),
+                radial-gradient(ellipse 46% 32% at 96% 6%, rgba(243, 181, 198, 0.44), transparent 70%),
+                radial-gradient(ellipse 55% 38% at 92% 96%, rgba(166, 217, 181, 0.38), transparent 72%),
+                radial-gradient(ellipse 50% 40% at 2% 92%, rgba(142, 197, 232, 0.34), transparent 72%),
                 var(--page);
             background-attachment: fixed;
             -webkit-font-smoothing: antialiased;
         }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background:
-                    radial-gradient(ellipse 50% 35% at 8% 0%, rgba(249, 220, 135, 0.10), transparent 70%),
-                    radial-gradient(ellipse 48% 32% at 95% 7%, rgba(243, 181, 198, 0.09), transparent 70%),
-                    radial-gradient(ellipse 55% 40% at 88% 100%, rgba(166, 217, 181, 0.08), transparent 72%),
-                    radial-gradient(ellipse 48% 38% at 0% 94%, rgba(142, 197, 232, 0.10), transparent 72%),
-                    var(--page);
-            }
-        }
-
-        h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
         ul, ol { padding: 0; list-style: none; }
         img { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
@@ -104,306 +86,293 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
 
         /* 3. HEADER */
         .site-header {
-            position: sticky; inset-block-start: 0; z-index: 20;
+            position: sticky; inset-block-start: 0; z-index: 30;
             padding-block: env(safe-area-inset-top) 0;
             border-block-end: 1px solid var(--border);
-            background: color-mix(in srgb, var(--page) 82%, transparent);
+            background: color-mix(in srgb, var(--page) 84%, transparent);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             backdrop-filter: saturate(180%) blur(20px);
         }
         .header-in {
-            width: min(100% - clamp(1.25rem, 6vw, 4rem), 70rem);
-            margin-inline: auto;
-            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
             min-height: 4.5rem;
         }
-        .brand { display: flex; align-items: center; gap: 0.8rem; min-width: 0; border-radius: 12px; }
+        .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; border-radius: 14px; }
         .brand img {
-            width: 2.75rem; height: 2.75rem; flex: 0 0 2.75rem;
-            object-fit: cover; border-radius: 0.85rem;
-            box-shadow: 0 6px 16px rgba(47, 100, 120, 0.2);
+            width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem;
+            object-fit: cover; border-radius: 0.8rem;
+            box-shadow: 0 6px 16px rgba(47, 100, 120, 0.22);
         }
-        .brand-name { display: block; font-size: 1.04rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.2; }
-        .brand-role { display: block; margin-block-start: 0.05rem; color: var(--muted); font-size: 0.74rem; font-weight: 500; }
-        .home-link {
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-            min-height: 2.75rem; padding: 0.5rem 1rem;
-            border: 1px solid var(--border); border-radius: 999px;
-            color: var(--accent-strong); background: var(--card);
-            font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+        .brand-name { display: block; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+        .brand-role { display: block; margin-block-start: 0.1rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+        .site-nav { display: flex; align-items: center; gap: 1.35rem; }
+        .site-nav a { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+        .site-nav a:hover { color: var(--accent-strong); }
+        .header-cta {
+            display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap;
+            min-height: 2.6rem; padding: 0.45rem 1rem;
+            border-radius: 999px; background: var(--accent); color: #fff;
+            font-size: 0.82rem; font-weight: 650;
             transition: background-color 0.2s, transform 0.15s;
         }
-        .home-link:hover { background: var(--accent-tint); }
-        .home-link:active { transform: scale(0.97); }
-        .home-link svg { width: 1rem; height: 1rem; }
+        .header-cta:hover { background: var(--accent-strong); }
+        .header-cta:active { transform: scale(0.97); }
 
         /* 4. HERO */
         .hero {
             display: grid;
-            overflow-x: clip;
-            grid-template-columns: minmax(0, 1.02fr) minmax(18rem, 0.78fr);
+            grid-template-columns: minmax(0, 1.02fr) minmax(17rem, 0.85fr);
             align-items: center;
-            gap: clamp(2.25rem, 7vw, 6rem);
-            padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3.25rem, 8vw, 7rem);
+            gap: clamp(2rem, 6vw, 4.5rem);
+            padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.75rem, 7vw, 6rem);
         }
         .eyebrow {
-            color: var(--accent-strong); font-size: 0.75rem; font-weight: 750;
+            color: var(--accent-strong); font-size: 0.74rem; font-weight: 750;
             letter-spacing: 0.16em; text-transform: uppercase;
         }
         h1 {
-            max-width: 13ch;
-            margin-block-start: 0.85rem;
-            font-size: clamp(2.6rem, 5.7vw + 0.5rem, 5rem);
+            max-width: 14ch; margin-block-start: 0.8rem;
+            font-size: clamp(2.5rem, 5.4vw + 0.5rem, 4.6rem);
             font-weight: 800; letter-spacing: -0.055em; line-height: 0.98;
         }
         h1 span { color: var(--accent); }
         .lead {
-            max-width: 35rem; margin-block-start: 1.35rem;
-            color: var(--muted); font-size: clamp(1.02rem, 1.1vw + 0.8rem, 1.25rem);
+            max-width: 34rem; margin-block-start: 1.25rem;
+            color: var(--muted); font-size: clamp(1rem, 1vw + 0.8rem, 1.18rem);
             line-height: 1.7;
         }
         .tagline {
-            max-width: 34rem; margin-block-start: 1rem;
-            color: var(--accent-strong); font-size: 0.9rem; font-weight: 650; line-height: 1.6;
+            max-width: 32rem; margin-block-start: 0.9rem;
+            color: var(--accent-strong); font-size: 0.9rem; font-weight: 650;
         }
-        .highlights { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.4rem; }
-        .highlights li {
+        .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block-start: 1.35rem; }
+        .chips li {
             display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.35rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
+            padding: 0.34rem 0.7rem; border: 1px solid var(--border); border-radius: 999px;
             background: var(--card); color: var(--muted); font-size: 0.75rem; font-weight: 550;
         }
-        .highlights li::before {
-            content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent);
-        }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-block-start: 1.8rem; }
+        .chips li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.7rem; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-            min-height: 2.85rem; padding: 0.62rem 1.2rem;
+            min-height: 2.9rem; padding: 0.62rem 1.2rem;
             border: 1px solid transparent; border-radius: 999px;
             background: var(--accent); color: #fff;
-            font-size: 0.86rem; font-weight: 650;
+            font-size: 0.87rem; font-weight: 650;
             transition: background-color 0.2s, transform 0.15s;
         }
         .btn:hover { background: var(--accent-strong); }
         .btn:active { transform: scale(0.97); }
         .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
         .btn-ghost:hover { background: var(--accent-tint); }
-        .release-note { margin-block-start: 1rem; color: var(--muted); font-size: 0.74rem; }
-        .hero-visual { position: relative; display: grid; justify-items: center; }
-        .hero-blob {
-            position: absolute; inset: 8% -5% 1%; z-index: -1;
-            border-radius: 48% 52% 45% 55%;
-            background:
-                radial-gradient(circle at 28% 25%, rgba(249, 220, 135, 0.8), transparent 55%),
-                radial-gradient(circle at 75% 18%, rgba(243, 181, 198, 0.75), transparent 56%),
-                radial-gradient(circle at 70% 82%, rgba(166, 217, 181, 0.7), transparent 58%),
-                radial-gradient(circle at 22% 78%, rgba(142, 197, 232, 0.7), transparent 58%);
-            filter: blur(20px); opacity: 0.82; transform: rotate(-5deg);
-        }
-        .phone-figure { display: grid; justify-items: center; gap: 0.85rem; }
-        .phone {
-            position: relative;
-            width: min(20.2rem, 72vw);
-            aspect-ratio: 736 / 1600;
-            padding: 0.48rem;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            border-radius: 3rem;
-            background: #0d1012;
-            box-shadow:
-                0 2px 3px rgba(0, 0, 0, 0.14),
-                0 25px 45px rgba(36, 80, 96, 0.2),
-                0 55px 90px rgba(36, 80, 96, 0.13);
-        }
-        .phone::before {
-            content: ""; position: absolute; inset-block-start: 1.5rem; inset-inline-end: -0.18rem;
-            width: 0.16rem; height: 4.5rem; border-radius: 0 0.2rem 0.2rem 0;
-            background: #22292c;
-        }
-        .phone-screen { height: 100%; overflow: hidden; border-radius: 2.55rem; background: #fdf7ec; }
-        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
-        .phone-figure figcaption { color: var(--muted); font-size: 0.76rem; text-align: center; }
-        .hero-note {
-            position: absolute; inset-block-end: 11%; inset-inline-start: -7%;
-            display: grid; gap: 0.1rem; max-width: 10rem;
-            padding: 0.8rem 0.9rem; border: 1px solid var(--border); border-radius: 1rem;
-            background: color-mix(in srgb, var(--card-solid) 86%, transparent);
-            box-shadow: var(--shadow);
-            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-            transform: rotate(-3deg);
-        }
-        .hero-note strong { font-size: 0.76rem; line-height: 1.35; }
-        .hero-note span { color: var(--muted); font-size: 0.67rem; line-height: 1.5; }
+        .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.74rem; }
 
-        /* 5. SHARED SECTIONS AND CARDS */
-        .section { padding-block: clamp(2.8rem, 7vw, 5.5rem); border-block-start: 1px solid var(--border); scroll-margin-top: 5.5rem; }
-        .section-head { max-width: 42rem; margin-block-end: 1.6rem; }
+        .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; }
+        .art-card {
+            position: relative; overflow: hidden; width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 2rem;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05), 0 26px 60px rgba(36, 80, 96, 0.18);
+            background: #fff;
+        }
+        .art-card img { width: 100%; height: auto; }
+        .phone {
+            position: relative; width: min(12rem, 44vw);
+            margin-block-start: -16%;
+            margin-inline-start: 4%; margin-inline-end: auto;
+            padding: 0.4rem; border-radius: 2.1rem;
+            background: #0d1012;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16), 0 18px 40px rgba(36, 80, 96, 0.28);
+        }
+        .phone-screen { overflow: hidden; border-radius: 1.75rem; background: #fdf7ec; aspect-ratio: 736 / 1600; }
+        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+        .art-caption { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.74rem; text-align: center; }
+
+        /* 5. SECTIONS AND CARDS */
+        .section { padding-block: clamp(2.6rem, 6vw, 5rem); border-block-start: 1px solid var(--border); scroll-margin-top: 5rem; }
+        .section-head { max-width: 40rem; margin-block-end: 1.6rem; }
         h2 {
-            margin-block-start: 0.55rem;
-            font-size: clamp(1.7rem, 3vw + 0.8rem, 2.65rem);
-            font-weight: 760; letter-spacing: -0.035em; line-height: 1.1;
+            margin-block-start: 0.5rem;
+            font-size: clamp(1.65rem, 2.8vw + 0.8rem, 2.5rem);
+            font-weight: 780; letter-spacing: -0.035em; line-height: 1.1;
         }
         h2 span { color: var(--accent); }
-        .section-head p { margin-block-start: 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
-        .card {
-            border: 1px solid var(--border); border-radius: var(--radius);
-            background: var(--card); box-shadow: var(--shadow);
-        }
+        .section-head p { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+        .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 
-        /* 6. FEATURES */
-        .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+        /* stats */
+        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+        .stat { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
+        .stat strong { display: block; font-size: 1.28rem; font-weight: 780; letter-spacing: -0.02em; }
+        .stat span { display: block; margin-block-start: 0.15rem; color: var(--muted); font-size: 0.76rem; }
+
+        /* features */
+        .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
         .feature {
-            display: flex; align-items: flex-start; gap: 0.9rem;
-            padding: 1.2rem;
-            border: 1px solid var(--border); border-radius: 1.2rem;
+            display: flex; align-items: flex-start; gap: 0.85rem;
+            padding: 1.1rem; border: 1px solid var(--border); border-radius: 1.15rem;
             background: var(--card); box-shadow: 0 1px 2px rgba(36, 80, 96, 0.03);
         }
         .feature-icon {
-            display: grid; place-items: center;
-            width: 2.8rem; height: 2.8rem; flex: 0 0 2.8rem;
-            border-radius: 0.85rem;
+            display: grid; place-items: center; flex: 0 0 2.6rem;
+            width: 2.6rem; height: 2.6rem; border-radius: 0.8rem;
             color: var(--feature-color, var(--accent));
             background: var(--feature-bg, var(--accent-tint));
         }
         .feature-icon svg {
-            width: 1.45rem; height: 1.45rem;
+            width: 1.35rem; height: 1.35rem;
             fill: none; stroke: currentColor; stroke-width: 1.7;
             stroke-linecap: round; stroke-linejoin: round;
         }
-        .feature h3 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; }
-        .feature p { margin-block-start: 0.32rem; color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
-        .feature:nth-child(1) { --feature-color: #2f6478; --feature-bg: rgba(47, 100, 120, 0.10); }
-        .feature:nth-child(2) { --feature-color: #9d4b65; --feature-bg: rgba(243, 181, 198, 0.24); }
-        .feature:nth-child(3) { --feature-color: #7a5a00; --feature-bg: rgba(249, 220, 135, 0.30); }
-        .feature:nth-child(4) { --feature-color: #1e6b49; --feature-bg: rgba(166, 217, 181, 0.28); }
-        .feature:nth-child(5) { --feature-color: #3e617d; --feature-bg: rgba(142, 197, 232, 0.25); }
-        .feature:nth-child(6) { --feature-color: #7b5412; --feature-bg: rgba(249, 220, 135, 0.26); }
-        .feature:nth-child(7) { --feature-color: #27677d; --feature-bg: rgba(142, 197, 232, 0.24); }
-        .feature:nth-child(8) { --feature-color: #984663; --feature-bg: rgba(243, 181, 198, 0.24); }
-        .feature:nth-child(9) { --feature-color: #256147; --feature-bg: rgba(166, 217, 181, 0.27); }
-        .feature:nth-child(10) { --feature-color: #5a5d60; --feature-bg: rgba(93, 93, 88, 0.11); }
+        .feature h3 { font-size: 0.93rem; font-weight: 700; line-height: 1.45; }
+        .feature p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
+        .feature:nth-child(3n+1) { --feature-color: #2f6478; --feature-bg: rgba(47, 100, 120, 0.10); }
+        .feature:nth-child(3n+2) { --feature-color: #9d4b65; --feature-bg: rgba(243, 181, 198, 0.26); }
+        .feature:nth-child(3n+3) { --feature-color: #1e6b49; --feature-bg: rgba(166, 217, 181, 0.28); }
 
-        @media (prefers-color-scheme: dark) {
-            .feature:nth-child(1) { --feature-color: #8ec5e8; --feature-bg: rgba(142, 197, 232, 0.13); }
-            .feature:nth-child(2) { --feature-color: #f0b3c3; --feature-bg: rgba(243, 181, 198, 0.12); }
-            .feature:nth-child(3) { --feature-color: #f7dc94; --feature-bg: rgba(249, 220, 135, 0.12); }
-            .feature:nth-child(4) { --feature-color: #a6d9b5; --feature-bg: rgba(166, 217, 181, 0.12); }
-            .feature:nth-child(5) { --feature-color: #b4d9ef; --feature-bg: rgba(142, 197, 232, 0.12); }
-            .feature:nth-child(6) { --feature-color: #f7dc94; --feature-bg: rgba(249, 220, 135, 0.11); }
-            .feature:nth-child(7) { --feature-color: #b4d9ef; --feature-bg: rgba(142, 197, 232, 0.12); }
-            .feature:nth-child(8) { --feature-color: #f0b3c3; --feature-bg: rgba(243, 181, 198, 0.12); }
-            .feature:nth-child(9) { --feature-color: #a6d9b5; --feature-bg: rgba(166, 217, 181, 0.12); }
-            .feature:nth-child(10) { --feature-color: #c3ccd8; --feature-bg: rgba(195, 204, 216, 0.10); }
+        /* screens */
+        .screens { display: grid; grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+        .screens-visual { display: grid; justify-items: center; }
+        .screens-list { display: grid; gap: 0.85rem; }
+        .screens-list li {
+            display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.7rem;
+            align-items: start; padding: 0.85rem 1rem;
+            border: 1px solid var(--border); border-radius: 1rem; background: var(--card);
+        }
+        .screens-list .mark {
+            display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+            border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.72rem; font-weight: 750;
+        }
+        .screens-list h3 { font-size: 0.9rem; font-weight: 700; }
+        .screens-list p { margin-block-start: 0.15rem; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+
+        /* steps */
+        .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; counter-reset: step; }
+        .step { position: relative; padding: 1.15rem; border: 1px solid var(--border); border-radius: 1.15rem; background: var(--card); }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+            margin-block-end: 0.65rem; border-radius: 0.7rem;
+            background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 750;
+        }
+        .step h3 { font-size: 0.92rem; font-weight: 700; }
+        .step p { margin-block-start: 0.25rem; color: var(--muted); font-size: 0.81rem; line-height: 1.65; }
+
+        /* honest section */
+        .honest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.85rem; }
+        .honest .card { padding: clamp(1.1rem, 3vw, 1.6rem); }
+        .honest h3 { font-size: 1rem; font-weight: 750; }
+        .honest p { margin-block-start: 0.4rem; color: var(--muted); font-size: 0.86rem; line-height: 1.75; }
+        .quote {
+            margin-block-start: 0.9rem; padding: 0.8rem 0.95rem;
+            border-inline-start: 3px solid var(--accent);
+            border-radius: 0.6rem; background: var(--accent-tint);
+            color: var(--accent-strong); font-size: 0.82rem; font-weight: 600;
         }
 
-        /* 7. BUILT WITH */
-        .technology { padding: clamp(1.25rem, 4vw, 2rem); }
-        .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 1.6rem; }
-        .tags li {
-            padding: 0.36rem 0.72rem; border-radius: 999px;
-            background: var(--accent-tint); color: var(--accent-strong);
-            font-size: 0.76rem; font-weight: 600;
-        }
-        .details {
-            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.15rem 2rem; font-size: 0.88rem;
-        }
-        .details div { min-width: 0; }
-        .details dt { color: var(--text); font-weight: 700; }
-        .details dd { margin-block-start: 0.16rem; color: var(--muted); line-height: 1.6; }
-
-        /* 8. PRIVACY */
-        .privacy { padding: clamp(1.25rem, 4vw, 2.2rem); }
-        .privacy-badge {
+        /* privacy */
+        .privacy { padding: clamp(1.2rem, 4vw, 2.1rem); }
+        .badge {
             display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.35rem 0.72rem; border-radius: 999px;
+            padding: 0.34rem 0.7rem; border-radius: 999px;
             background: var(--accent-tint); color: var(--accent-strong);
-            font-size: 0.74rem; font-weight: 650;
+            font-size: 0.73rem; font-weight: 650;
         }
-        .privacy-badge::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
-        .privacy h3 { margin-block-start: 1.45rem; font-size: 1rem; font-weight: 720; letter-spacing: -0.01em; }
-        .privacy h3:first-of-type { margin-block-start: 1rem; }
-        .privacy p, .privacy li { color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
-        .privacy p { margin-block-start: 0.45rem; }
-        .privacy ul { margin-block-start: 0.5rem; }
-        .privacy li { padding-inline-start: 1.1rem; position: relative; }
-        .privacy li + li { margin-block-start: 0.35rem; }
+        .badge::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .privacy h3 { margin-block-start: 1.35rem; font-size: 0.98rem; font-weight: 720; }
+        .privacy h3:first-of-type { margin-block-start: 0.95rem; }
+        .privacy p, .privacy li { color: var(--muted); font-size: 0.86rem; line-height: 1.75; }
+        .privacy p { margin-block-start: 0.4rem; }
+        .privacy ul { margin-block-start: 0.45rem; }
+        .privacy li { position: relative; padding-inline-start: 1.05rem; }
+        .privacy li + li { margin-block-start: 0.3rem; }
         .privacy li::before {
-            content: ""; position: absolute; inset-block-start: 0.72rem; inset-inline-start: 0;
+            content: ""; position: absolute; inset-block-start: 0.7rem; inset-inline-start: 0;
             width: 0.28rem; height: 0.28rem; border-radius: 50%; background: var(--accent);
         }
-        .privacy .policy-note {
-            margin-block-start: 1.5rem; padding-block-start: 1rem;
-            border-block-start: 1px solid var(--border);
-            font-size: 0.8rem;
-        }
-        .privacy a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+        .privacy a, .faq a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+        .policy-note { margin-block-start: 1.35rem; padding-block-start: 0.9rem; border-block-start: 1px solid var(--border); font-size: 0.79rem; }
 
-        /* 9. CLOSING AND FOOTER */
-        .closing { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+        /* faq */
+        .faq { display: grid; gap: 0.6rem; }
+        .faq details { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
+        .faq summary {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: 0.9rem 1.05rem; cursor: pointer;
+            font-size: 0.9rem; font-weight: 680; list-style: none;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+        .faq details[open] summary::after { content: "\2212"; }
+        .faq details p { padding: 0 1.05rem 1rem; color: var(--muted); font-size: 0.85rem; line-height: 1.75; }
+
+        /* closing */
+        .closing { padding-block: clamp(2.4rem, 6vw, 4.2rem); }
         .closing-card {
             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-            gap: 1.25rem; padding: clamp(1.35rem, 4vw, 2rem);
+            gap: 1.2rem; padding: clamp(1.3rem, 4vw, 2rem);
             border: 1px solid var(--border); border-radius: var(--radius);
             background:
-                linear-gradient(120deg, rgba(249, 220, 135, 0.24), rgba(243, 181, 198, 0.16) 45%, rgba(142, 197, 232, 0.2)),
+                linear-gradient(120deg, rgba(249, 220, 135, 0.26), rgba(243, 181, 198, 0.16) 45%, rgba(142, 197, 232, 0.2)),
                 var(--card);
             box-shadow: var(--shadow);
         }
-        .closing-card h2 { margin-block-start: 0.25rem; font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
-        .closing-card p { margin-block-start: 0.35rem; color: var(--muted); font-size: 0.88rem; }
-        .site-footer { padding-block: 1.6rem; border-block-start: 1px solid var(--border); }
-        .footer-in {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-            gap: 0.55rem 1.25rem; color: var(--muted); font-size: 0.78rem;
-        }
+        .closing-card h2 { margin-block-start: 0.2rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
+        .closing-card p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.86rem; }
+
+        /* footer */
+        .site-footer { padding-block: 1.5rem; border-block-start: 1px solid var(--border); }
+        .footer-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.77rem; }
         .footer-in a { color: var(--accent-strong); font-weight: 600; }
         .footer-in a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
-        /* 10. RESPONSIVE */
+        /* 6. RESPONSIVE */
+        @media (max-width: 60rem) {
+            .site-nav { display: none; }
+        }
         @media (max-width: 55rem) {
-            .hero { grid-template-columns: minmax(0, 1fr); gap: 3rem; text-align: center; overflow-x: clip; }
-            .hero-blob { inset-inline: 0; }
+            .hero { grid-template-columns: minmax(0, 1fr); text-align: center; }
             .hero-copy { display: flex; flex-direction: column; align-items: center; }
             h1 { max-width: 18ch; }
             .lead, .tagline { margin-inline: auto; }
-            .highlights, .hero-actions { justify-content: center; }
-            .hero-note { inset-inline-start: 2%; inset-block-end: 8%; }
+            .chips, .hero-actions { justify-content: center; }
+            .hero-visual { max-width: 34rem; margin-inline: auto; }
+            .phone { margin-inline-start: 8%; margin-inline-end: auto; }
+            .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .screens { grid-template-columns: minmax(0, 1fr); }
+            .screens-visual { max-width: 20rem; margin-inline: auto; }
+            .honest { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 42rem) {
-            .feature-grid, .details { grid-template-columns: minmax(0, 1fr); }
+            .header-in { min-height: 4rem; }
             .brand-role { display: none; }
-            .home-link { padding-inline: 0.8rem; font-size: 0.74rem; }
-            .hero { padding-block-start: 2.5rem; }
-            .hero-note { inset-inline-start: 0; inset-block-end: 4%; max-width: 9rem; padding: 0.65rem 0.75rem; }
-            .closing-card { align-items: flex-start; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .feature-grid { grid-template-columns: minmax(0, 1fr); }
+            .closing-card { align-items: flex-start; flex-direction: column; }
+            .footer-in { flex-direction: column; align-items: flex-start; }
         }
-        @media (max-width: 24rem) {
-            .header-in { gap: 0.5rem; }
-            .brand img { width: 2.4rem; height: 2.4rem; flex-basis: 2.4rem; }
-            .brand-name { font-size: 0.95rem; }
-            .home-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-            .home-link { width: 2.5rem; padding-inline: 0; }
+        @media (max-width: 26rem) {
+            .phone { margin-block-start: -12%; }
+            .header-cta { padding-inline: 0.8rem; font-size: 0.78rem; }
         }
 
-        /* 11. ACCESSIBILITY AND PRINT */
+        /* 7. ACCESSIBILITY AND PRINT */
         :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
         @media (forced-colors: active) {
-            .feature-icon, .privacy-badge, .highlights li { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+            .feature-icon, .badge, .chips li, .screens-list .mark { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
             .btn { border: 1px solid ButtonText; }
         }
         @media print {
-            :root { color-scheme: light; --page: #fff; --card: #fff; --text: #000; --muted: #333; --border: #ccc; --accent: #000; --accent-strong: #000; --accent-tint: transparent; }
             body { background: #fff; }
-            .site-header, .skip-link, .hero-visual, .hero-actions, .hero-note, .closing, .home-link { display: none; }
-            .hero { display: block; padding-block: 1.5rem; }
-            .hero-copy { text-align: start; }
-            h1 { max-width: none; }
-            .section { padding-block: 1.5rem; }
-            .feature, .card { break-inside: avoid; box-shadow: none; }
+            .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing, .header-cta { display: none; }
+            .section { padding-block: 1.2rem; }
+            .card, .feature { box-shadow: none; break-inside: avoid; }
         }
     </style>
 </head>
@@ -412,128 +381,209 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
-        <div class="header-in">
-            <a class="brand" href="index.html#tripsManagerProject" aria-label="Trips-Manager, back to the project list">
-                <img src="./Trips-ManagerIcon.webp" alt="" width="44" height="44">
+        <div class="wrap header-in">
+            <a class="brand" href="./index.html" aria-label="Trips-Manager home">
+                <img src="./assets/trips-manager-icon.webp" alt="" width="44" height="44">
                 <span>
                     <span class="brand-name">Trips-Manager</span>
                     <span class="brand-role">Travel planner for iPhone</span>
                 </span>
             </a>
-            <a class="home-link" href="index.html#tripsManagerProject">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
-                <span>Back to all projects</span>
+
+            <nav class="site-nav" aria-label="Sections">
+                <a href="#features">Features</a>
+                <a href="#screens">Screens</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#faq">Questions</a>
+            </nav>
+
+            <a class="header-cta" href="https://trips-manager-support-29cxgj.freebuff.site/support">
+                <span>Support</span>
             </a>
         </div>
     </header>
 
     <main id="main">
         <div class="wrap">
-            <section class="hero" aria-labelledby="introTitle">
+            <section class="hero" aria-labelledby="heroTitle">
                 <div class="hero-copy">
-                    <p class="eyebrow">Trips-Manager · Version 1.0</p>
-                    <h1 id="introTitle">Plan the trip.<br><span>Track every currency.</span></h1>
-                    <p class="lead">A private, local-first travel planner for iPhone. Plan dates and budgets, log expenses in any currency, keep a grace-day record and take the whole trip with you in a PDF.</p>
-                    <p class="tagline">“You have chosen Trip Location and Dates. Leave the rest to us.”</p>
-                    <ul class="highlights" aria-label="Trips-Manager highlights">
+                    <p class="eyebrow">Trips-Manager &middot; Version 1.0</p>
+                    <h1 id="heroTitle">Plan the trip.<br><span>Track every currency.</span></h1>
+                    <p class="lead">A private travel planner and multi-currency expense tracker for iPhone. Set the dates, keep the budget, log each expense in its own currency, then take the whole trip home in a PDF.</p>
+                    <p class="tagline">You have chosen the trip location and dates. Leave the rest to us.</p>
+
+                    <ul class="chips" aria-label="Highlights">
                         <li>No account</li>
-                        <li>One-day grace</li>
-                        <li>PDF reports</li>
+                        <li>Stays on your iPhone</li>
+                        <li>PDF reports and import</li>
                     </ul>
+
                     <div class="hero-actions">
-                        <a class="btn" href="#privacy">Read the privacy policy</a>
-                        <a class="btn btn-ghost" href="index.html#tripsManagerProject">All projects</a>
+                        <a class="btn" href="#features">See what it does</a>
+                        <a class="btn btn-ghost" href="#screens">Look at the screens</a>
                     </div>
-                    <p class="release-note">iPhone · iOS 17.0 or later · 1.0 (build 1.0)</p>
+                    <p class="release-note">iPhone &middot; iOS 17.0 or later &middot; 1.0 (build 1.0) &middot; no App Store link yet</p>
                 </div>
 
                 <div class="hero-visual">
-                    <div class="hero-blob" aria-hidden="true"></div>
-                    <figure class="phone-figure">
-                        <div class="phone">
-                            <div class="phone-screen">
-                                <img src="./Trips-ManagerHomePage.webp" alt="Trips-Manager home screen with a Banff Day Hike trip in its grace period, budget progress and three expense records." width="736" height="1600" fetchpriority="high">
-                            </div>
-                        </div>
-                        <figcaption>Home · a planned trip in its grace day</figcaption>
+                    <figure class="art-card">
+                        <img src="./assets/trips-manager-hero.webp" alt="A globe with travel pins, a plane on a route and banknotes, the art that sets the Trips-Manager theme." width="1024" height="1024" fetchpriority="high">
                     </figure>
-                    <div class="hero-note" aria-hidden="true">
-                        <strong>Private by design</strong>
-                        <span>Your trips and spending stay on this iPhone.</span>
+                    <div class="phone" aria-hidden="true">
+                        <div class="phone-screen">
+                            <img src="./assets/trips-manager-home.webp" alt="" width="736" height="1600">
+                        </div>
                     </div>
+                    <p class="art-caption">The home screen shows one trip card at a time, with budget progress and spending on the card.</p>
                 </div>
+            </section>
+
+            <section class="section" aria-label="Release facts">
+                <ul class="stats">
+                    <li class="stat"><strong>1.0</strong><span>Version and build</span></li>
+                    <li class="stat"><strong>iOS 17+</strong><span>iPhone only</span></li>
+                    <li class="stat"><strong>0</strong><span>Accounts to create</span></li>
+                    <li class="stat"><strong>1</strong><span>JSON file holds it all</span></li>
+                </ul>
             </section>
 
             <section class="section" id="features" aria-labelledby="featuresTitle">
                 <div class="section-head">
                     <p class="eyebrow">What it does</p>
                     <h2 id="featuresTitle">A calm home for <span>the whole trip.</span></h2>
-                    <p>Trips-Manager joins the itinerary, the budget and the expense ledger. The rules live in the app, not only on the screen.</p>
+                    <p>Trips-Manager joins the itinerary, the budget and the expense ledger in one place. The rules live in the app, so it tells you early when something cannot happen.</p>
                 </div>
+
                 <div class="feature-grid">
                     <article class="feature">
-                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M9 12v2h6v-2"/></svg></span>
-                        <div><h3>Plan every trip</h3><p>Give a trip a destination, start and end dates, a trip currency and an optional budget. With no end date, it counts as one day.</p></div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 12h18"/></svg></span>
+                        <div><h3>Plan every trip</h3><p>Give a trip a destination, dates, a trip currency and an optional budget. A trip with no end date counts as one day.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8.5 14.5l7 5M15.5 14.5l-7 5"/></svg></span>
-                        <div><h3>No double-booked dates</h3><p>Two trips cannot share a date. The app names the existing trip and blocks the save, so the conflict is clear before it exists.</p></div>
+                        <div><h3>No double-booked dates</h3><p>Two trips cannot share a date. The form names the saved trip and says why Save is blocked, before the clash exists.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></span>
-                        <div><h3>Any currency, one home total</h3><p>Each expense keeps its original amount, the exchange rate used and its home-currency value. The rate stays with the purchase date.</p></div>
+                        <div><h3>Any currency, one total</h3><p>Each expense keeps its own amount, the rate used and its home-currency value. The rate stays with the expense date.</p></div>
                     </article>
                     <article class="feature">
-                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M4 9h16M16 13h2M7 15h4"/></svg></span>
-                        <div><h3>Budgets that fit the trip</h3><p>Choose All Inclusive for every pre, during and post expense, or During Trip Only. See progress, what is left and how far over you are.</p></div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19h-2"/></svg></span>
+                        <div><h3>Budgets that fit the trip</h3><p>Count every expense, or only the days of the trip. See what you spent, what is left and how far over the budget you are.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg></span>
-                        <div><h3>A grace day, then a fixed record</h3><p>On the day after a trip ends, expenses stay open while the trip details lock. From the next day the trip is read-only and shows a final summary.</p></div>
+                        <div><h3>A grace day, then a fixed record</h3><p>On the day after the trip ends, expenses stay open while the details lock. From the next day the trip is read-only and shows a final summary.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></span>
+                        <div><h3>Plans and packing, together</h3><p>Keep a pre-trip checklist with optional due dates and times. Add plans to each day and tick them complete. Every date stays inside the trip.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
-                        <div><h3>Reminders before you go</h3><p>Optional local reminders at 9:00 AM the day before and the day a trip starts. Tap the reminder to open that trip.</p></div>
+                        <div><h3>Reminders before you go</h3><p>Local reminders at 9:00 AM the day before, and on the day a trip starts. Tap the reminder to open that trip.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-                        <div><h3>Weather and place, at a glance</h3><p>The home greeting can show today’s weather where you are. Trip cards carry a map band, and optional location is used only for these helpful details.</p></div>
+                        <div><h3>Weather and place, at a glance</h3><p>The greeting can show today's weather where you are. Trip cards carry a map band. Location is optional and never used in the background.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span>
-                        <div><h3>Reports you can keep</h3><p>Export one trip or every trip as an A4 PDF with overview, planning, itinerary and spending sections. Import a previous PDF to restore or merge a trip.</p></div>
+                        <div><h3>Reports you can keep</h3><p>Export one trip or every trip as an A4 PDF, with overview, planning, itinerary and spending sections. Import an earlier PDF to restore or merge a trip.</p></div>
                     </article>
                     <article class="feature">
-                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/><path d="M3 5h3M3 12h3M3 19h3"/></svg></span>
-                        <div><h3>Plans and packing, together</h3><p>Keep a pre-trip checklist with optional due dates and times. Add plans to each trip day, mark them complete and keep every date inside the trip.</p></div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 12l3 3 5-6"/></svg></span>
+                        <div><h3>Itinerary as an image</h3><p>Save the itinerary to Photos or share it from the app. Share one back into a trip and the app checks it first, then names the plans it will add and skip.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                        <div><h3>Private by design</h3><p>No account, no app servers, no ads and no third-party analytics. Trips, plans and expenses sit in one protected file on your iPhone.</p></div>
+                        <div><h3>Private by design</h3><p>No account, no app server, no ads and no analytics. Trips, plans and expenses sit in one protected file on your iPhone.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg></span>
+                        <div><h3>Clear words, no dead buttons</h3><p>Save appears only after you change something. If a button is blocked, a line under the form says what to fix.</p></div>
                     </article>
                 </div>
             </section>
 
-            <section class="section" id="built-with" aria-labelledby="builtTitle">
+            <section class="section" id="screens" aria-labelledby="screensTitle">
                 <div class="section-head">
-                    <p class="eyebrow">Built with</p>
-                    <h2 id="builtTitle">Native tools. <span>No extra dependencies.</span></h2>
-                    <p>A focused SwiftUI app for the iPhone, built around Apple frameworks and a small local data model.</p>
+                    <p class="eyebrow">The screens</p>
+                    <h2 id="screensTitle">One card at a time. <span>Every fact in place.</span></h2>
+                    <p>The home screen leads with the trip you need now. The footer holds Home, Past Trips, Profile and Search.</p>
                 </div>
-                <div class="card technology">
-                    <ul class="tags" aria-label="Technologies">
-                        <li>iOS 17+</li><li>Swift 5</li><li>SwiftUI</li><li>Combine</li><li>MapKit</li><li>CoreLocation</li><li>UserNotifications</li><li>PDFKit</li><li>MessageUI</li>
+
+                <div class="screens">
+                    <div class="screens-visual">
+                        <figure>
+                            <div class="phone" style="width:min(17rem,68vw);margin:0;">
+                                <div class="phone-screen">
+                                    <img src="./assets/trips-manager-home.webp" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="736" height="1600" loading="lazy">
+                                </div>
+                            </div>
+                            <p class="art-caption">Home, with a trip in its grace day.</p>
+                        </figure>
+                    </div>
+
+                    <ul class="screens-list">
+                        <li>
+                            <span class="mark" aria-hidden="true">1</span>
+                            <div><h3>The trip you need now</h3><p>The card shows the place, the name, the dates and the state: upcoming, active, grace day or read only.</p></div>
+                        </li>
+                        <li>
+                            <span class="mark" aria-hidden="true">2</span>
+                            <div><h3>Budget on the card</h3><p>A bar, a percentage and the amount left, in the trip currency. The spending total sits next to it in your home currency.</p></div>
+                        </li>
+                        <li>
+                            <span class="mark" aria-hidden="true">3</span>
+                            <div><h3>Home, Past Trips, Profile, Search</h3><p>Past Trips keeps finished trips. Profile holds every setting. Search looks through the trip name and the place.</p></div>
+                        </li>
+                        <li>
+                            <span class="mark" aria-hidden="true">4</span>
+                            <div><h3>Honest empty screens</h3><p>With no trips, Home says so and points to Settings, then Data Management, then Import via PDF. When every trip is finished, Home says there is nothing upcoming and offers the Past Trips tab.</p></div>
+                        </li>
                     </ul>
-                    <dl class="details">
-                        <div><dt>Platform</dt><dd>iPhone, iOS 17.0 or later</dd></div>
-                        <div><dt>Current release</dt><dd>Version 1.0 (build 1.0), December 9, 2026</dd></div>
-                        <div><dt>Storage</dt><dd>One JSON file in the app sandbox with complete file protection</dd></div>
-                        <div><dt>Exchange rates</dt><dd>Frankfurter first, with public dataset mirrors as fallback; the transaction-date rate is saved with each expense</dd></div>
-                        <div><dt>Weather</dt><dd>Open-Meteo, using coordinates only</dd></div>
-                        <div><dt>Reminders</dt><dd>Local notifications; no remote push service</dd></div>
-                        <div><dt>Dependencies</dt><dd>None</dd></div>
-                        <div><dt>Developer</dt><dd>Varun Patel</dd></div>
-                    </dl>
+                </div>
+            </section>
+
+            <section class="section" id="how" aria-labelledby="howTitle">
+                <div class="section-head">
+                    <p class="eyebrow">How it works</p>
+                    <h2 id="howTitle">Four steps, <span>then the trip runs.</span></h2>
+                </div>
+                <ol class="steps">
+                    <li class="step"><h3>Add the trip</h3><p>Name, place, dates, trip currency and an optional budget. The app stops a date clash before it is saved.</p></li>
+                    <li class="step"><h3>Plan the details</h3><p>Add checklist items with due dates, then plans for each day. Every date stays inside the trip.</p></li>
+                    <li class="step"><h3>Log the spending</h3><p>Add each expense in the currency you paid. The app saves the rate for that date and shows the home total.</p></li>
+                    <li class="step"><h3>Keep the record</h3><p>Export a PDF, share the itinerary as an image, then read the final summary when the trip locks.</p></li>
+                </ol>
+            </section>
+
+            <section class="section" id="care" aria-labelledby="careTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Care in the details</p>
+                    <h2 id="careTitle">Nothing happens <span>without a reason.</span></h2>
+                    <p>The app says what it will do, and what it cannot do, at the point where you act.</p>
+                </div>
+                <div class="honest">
+                    <div class="card">
+                        <h3>Save only when something changed</h3>
+                        <p>In every edit screen, Save appears after you change a field. With no change, Cancel is the only button, and one line under the form says why.</p>
+                        <p class="quote">No changes yet. Change a field to show Save.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Every block is explained</h3>
+                        <p>A name is missing, a date sits outside the trip, the trip is read only, or a blocked settings row has nothing to clear. Each case says so on screen, in plain words.</p>
+                        <p class="quote">Enter a trip name to enable Save.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Deletes ask first</h3>
+                        <p>Every delete, from one expense to Clear All Data, shows one warning. It names the item, lists what it holds and says that the delete cannot be undone.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Imports show the plan</h3>
+                        <p>A PDF or an itinerary image opens a preview first. The app names what it will add, what it will skip and why, before anything is saved.</p>
+                    </div>
                 </div>
             </section>
 
@@ -541,43 +591,90 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
                 <div class="section-head">
                     <p class="eyebrow">Privacy and data</p>
                     <h2 id="privacyTitle">Your trip stays <span>your trip.</span></h2>
-                    <p>This is the short policy shown for Trips-Manager 1.0. The app also shows its privacy policy and terms in Settings → Legal.</p>
+                    <p>The app also shows this policy inside Settings, under Legal.</p>
                 </div>
+
                 <div class="card privacy">
-                    <span class="privacy-badge">No account · No ads · No tracking</span>
+                    <span class="badge">No account &middot; No ads &middot; No tracking</span>
 
                     <h3>What the app stores</h3>
-                    <p>Your profile details, trips, dates, budgets, expenses, planning items and itinerary plans are stored in <strong>TripsManagerData.json</strong> in the app’s Documents folder. The file uses <strong>.completeFileProtection</strong>, so the system protects it while the device is locked. Appearance and reminder preferences use Apple’s UserDefaults on the device.</p>
+                    <p>Your profile, trips, dates, budgets, expenses, planning items and itinerary plans live in <strong>TripsManagerData.json</strong> in the app's Documents folder. The file uses complete file protection, so the system guards it while the phone is locked.</p>
 
                     <h3>Network requests</h3>
                     <ul>
-                        <li>Exchange-rate requests send only ISO currency codes and dates. They never include names, locations, notes or expense amounts.</li>
-                        <li>Weather requests send coordinates only. The device location fix is not written to disk.</li>
-                        <li>Place names can go to Apple’s geocoder for map and weather lookup. Map tiles come from Apple.</li>
-                        <li>Location permission is optional. When allowed, one approximate fix supports the home-country suggestion and today’s weather. The app does not track you in the background.</li>
+                        <li>Exchange-rate requests send only currency codes and dates. They never include names, places, notes or amounts.</li>
+                        <li>Weather requests send coordinates only. The location fix is not written to disk.</li>
+                        <li>Place names can go to Apple's geocoder for the map and the weather lookup.</li>
+                        <li>Location is optional. When you allow it, one approximate fix supports the home-country suggestion and today's weather. The app does not track you in the background.</li>
                     </ul>
 
-                    <h3>Reminders, reports and sharing</h3>
-                    <p>Reminders are scheduled on the device. Depending on your iOS notification settings, a trip name and dates can appear on the lock screen. PDF reports and itinerary images leave the app only when you choose to save or share them. The feedback form opens your mail app; nothing is sent until you confirm.</p>
+                    <h3>Reports and sharing</h3>
+                    <p>PDF reports and itinerary images leave the app only when you choose to save or share them. Reminders are scheduled on the phone. Depending on your notification settings, a trip name and its dates can show on the lock screen.</p>
 
                     <h3>No accounts or analytics</h3>
-                    <p>There is no app account, no app server, no advertising SDK and no third-party analytics or cross-app tracking. The app does not sync your trips through its own cloud service. Device and iCloud backups follow your Apple Account settings.</p>
+                    <p>There is no app account, no app server, no advertising SDK and no third-party analytics. The app does not sync your trips through a service of its own. Device and iCloud backups follow your Apple Account settings.</p>
 
                     <h3>Your control</h3>
-                    <p>You can edit or delete trips, expenses, planning items and itinerary plans in the app. Clear All Data removes every saved trip; your profile and app settings stay. Deleting the app removes its local data, subject to any device or iCloud backup you keep.</p>
+                    <p>You can edit or delete any trip, expense, planning item or plan. Clear All Data removes every saved trip and keeps your profile and settings. Deleting the app removes its local data, apart from any backup you keep.</p>
 
-                    <p class="policy-note">This page describes the privacy behavior of Trips-Manager 1.0. For the published policy, open the <a href="https://trips-manager-support-29cxgj.freebuff.site/privacy">Trips-Manager Privacy Policy</a>. For help, visit <a href="https://trips-manager-support-29cxgj.freebuff.site/support">Support</a>.</p>
+                    <p class="policy-note">This page describes Trips-Manager 1.0. The published policy is at <a href="https://trips-manager-support-29cxgj.freebuff.site/privacy">the Trips-Manager Privacy Policy</a>. Help is at <a href="https://trips-manager-support-29cxgj.freebuff.site/support">Support</a>.</p>
                 </div>
             </section>
 
-            <section class="closing" aria-label="More projects">
+            <section class="section" id="faq" aria-labelledby="faqTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Questions</p>
+                    <h2 id="faqTitle">Short answers <span>to the usual asks.</span></h2>
+                </div>
+
+                <div class="faq">
+                    <details>
+                        <summary>Does the app need an account?</summary>
+                        <p>No. Your name, country and home currency are setup only. There is no sign-in and no server of ours.</p>
+                    </details>
+                    <details>
+                        <summary>Where are my trips kept?</summary>
+                        <p>In one JSON file inside the app on your iPhone, with complete file protection. Nothing is uploaded to us.</p>
+                    </details>
+                    <details>
+                        <summary>Can two trips use the same dates?</summary>
+                        <p>No. The trip form names the saved trip that holds those dates and keeps Save blocked until you change them.</p>
+                    </details>
+                    <details>
+                        <summary>What is the grace day?</summary>
+                        <p>It is the day after the trip ends. On that day you can still add a missing expense. From the next day the trip is read only and shows a final summary.</p>
+                    </details>
+                    <details>
+                        <summary>Which currencies can I log?</summary>
+                        <p>Any currency in the app's list. Each expense keeps its own amount, the rate for its date and its value in your home currency.</p>
+                    </details>
+                    <details>
+                        <summary>Can I move my trips to a new phone?</summary>
+                        <p>Use Export All Trips in Settings to make a PDF, then Import via PDF on the other phone. The preview shows what will be added or merged first.</p>
+                    </details>
+                    <details>
+                        <summary>What do the itinerary images do?</summary>
+                        <p>The Itinerary tab saves a JPEG of the plans to Photos or shares it. A shared image can come back into a trip. The app checks the format tag and the layout, then shows the plans it will add and skip.</p>
+                    </details>
+                    <details>
+                        <summary>Is there an Android or web version?</summary>
+                        <p>No. Trips-Manager is a native iPhone app for iOS 17.0 and later, and this page is only for information.</p>
+                    </details>
+                    <details>
+                        <summary>How do I get help?</summary>
+                        <p>Open the <a href="https://trips-manager-support-29cxgj.freebuff.site/support">support page</a>, or use Send Feedback in Settings to open a mail draft with your app version filled in.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="closing" aria-label="Contact">
                 <div class="closing-card">
                     <div>
-                        <p class="eyebrow">More work</p>
-                        <h2>See the other apps.</h2>
-                        <p>Return to the project list and explore EasyList, TripMate and VocaList.</p>
+                        <p class="eyebrow">Version 1.0</p>
+                        <h2>Plan the trip. Keep the record.</h2>
+                        <p>One theme, one data file, and the whole trip in your pocket.</p>
                     </div>
-                    <a class="btn" href="index.html#tripsManagerProject">Back to all projects</a>
+                    <a class="btn" href="https://trips-manager-support-29cxgj.freebuff.site/support">Ask a question</a>
                 </div>
             </section>
         </div>
@@ -585,8 +682,12 @@ ASSETS  : ./Trips-ManagerIcon.webp        (square app icon)
 
     <footer class="site-footer">
         <div class="wrap footer-in">
-            <p>© 2026 Varun Patel · Independent iOS Developer</p>
-            <p><a href="mailto:varun1329@icloud.com">Email</a> · <a href="https://trips-manager-support-29cxgj.freebuff.site/support">Support</a> · <a href="index.html#tripsManagerProject">All projects</a></p>
+            <p>&copy; 2026 Varun Patel &middot; Independent iOS Developer</p>
+            <p>
+                <a href="mailto:varun1329@icloud.com">Email</a> &middot;
+                <a href="https://trips-manager-support-29cxgj.freebuff.site/support">Support</a> &middot;
+                <a href="https://trips-manager-support-29cxgj.freebuff.site/privacy">Privacy</a>
+            </p>
         </div>
     </footer>
 </body>
