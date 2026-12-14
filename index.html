@@ -198,6 +198,51 @@ LAYOUT NOTE
         .section-head p { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
         .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 
+        /* tap hint (phones only) */
+        .tap-hint {
+            display: none; align-items: center; gap: 0.5rem;
+            margin-block-start: 0.8rem; padding: 0.55rem 0.8rem;
+            border: 1px dashed var(--border); border-radius: 0.8rem;
+            background: var(--accent-tint);
+            font-size: 0.8rem; font-weight: 600; line-height: 1.4;
+        }
+        .section-head p.tap-hint { margin-block-start: 0.8rem; color: var(--accent-strong); font-size: 0.8rem; }
+        .tap-hint svg { flex: 0 0 1rem; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* feature pop-up */
+        .modal {
+            position: fixed; inset: 0; z-index: 60;
+            display: grid; place-items: center;
+            padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            background: rgba(29, 40, 46, 0.45);
+            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            animation: modal-fade 0.18s ease-out;
+        }
+        .modal[hidden] { display: none; }
+        .modal-panel {
+            position: relative; width: min(100%, 24rem); max-height: 100%; overflow-y: auto;
+            padding: 1.5rem 1.35rem 1.35rem;
+            border: 1px solid var(--border); border-radius: 1.5rem;
+            background: var(--card-solid); box-shadow: 0 30px 80px rgba(36, 80, 96, 0.35);
+            animation: modal-pop 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+        .modal-close {
+            position: absolute; inset-block-start: 0.7rem; inset-inline-end: 0.7rem;
+            display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+            border: 0; border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
+            cursor: pointer;
+        }
+        .modal-close:hover { background: rgba(47, 100, 120, 0.18); }
+        .modal-close svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+        .modal-icon { width: 3.2rem; height: 3.2rem; margin-block-end: 0.9rem; border-radius: 1rem; display: grid; place-items: center; color: var(--m-color, var(--accent)); background: var(--m-bg, var(--accent-tint)); }
+        .modal-icon svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .modal-title { padding-inline-end: 2.5rem; font-size: 1.2rem; font-weight: 760; letter-spacing: -0.02em; line-height: 1.25; }
+        .modal-text { margin-block-start: 0.6rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+        .modal-hint { margin-block-start: 1rem; color: var(--muted); font-size: 0.72rem; text-align: center; opacity: 0.8; }
+        body.modal-open { overflow: hidden; }
+        @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes modal-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+
         /* stats */
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.75rem; }
         .stat { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
@@ -281,7 +326,7 @@ LAYOUT NOTE
         }
         .badge::before { content: ""; flex: 0 0 0.4rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
         .privacy h3 { margin-block-start: 1.35rem; font-size: 1rem; font-weight: 720; }
-        .privacy h3:first-of-type { margin-block-start: 0.95rem; }
+        .privacy .badge + .p-item h3 { margin-block-start: 0.95rem; }
         .privacy p, .privacy li { color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
         .privacy p { margin-block-start: 0.4rem; max-width: 52rem; }
         .privacy ul { margin-block-start: 0.45rem; max-width: 52rem; }
@@ -394,9 +439,6 @@ LAYOUT NOTE
             .feature-icon svg { width: 1.05rem; height: 1.05rem; }
             .feature h3 { font-size: 0.76rem; line-height: 1.3; }
             .feature p { display: none; font-size: 0.8rem; line-height: 1.55; }
-            .feature.open { grid-column: 1 / -1; align-items: flex-start; cursor: default; }
-            .feature.open h3 { font-size: 0.9rem; }
-            .feature.open p { display: block; }
 
             /* The screens: phone frame on the left, the four cards beside it */
             .screens { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 0.7rem; align-items: center; }
@@ -409,6 +451,43 @@ LAYOUT NOTE
             .screens-list .mark { width: 1.15rem; height: 1.15rem; font-size: 0.6rem; }
             .screens-list h3 { font-size: 0.74rem; line-height: 1.25; }
             .screens-list p { margin-block-start: 0.1rem; font-size: 0.66rem; line-height: 1.4; }
+
+            /* shared tap-to-open indicator for tiles */
+            .honest .card h3, .p-item h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+            .honest .card h3::after, .p-item h3::after { content: "+"; flex: 0 0 auto; color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1; }
+            .honest .card.open h3::after, .p-item.open h3::after { content: "\2212"; }
+
+            /* What it does: tiles open a pop-up */
+            .feature h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+            .feature h3::after { content: "\203A"; flex: 0 0 auto; color: var(--accent); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+            .tap-hint { display: flex; }
+
+            /* How it works: 2 x 2 */
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .step { padding: 0.65rem 0.7rem; border-radius: 0.9rem; }
+            .step::before { width: 1.5rem; height: 1.5rem; margin-block-end: 0.4rem; border-radius: 0.5rem; font-size: 0.72rem; }
+            .step h3 { font-size: 0.8rem; }
+            .step p { margin-block-start: 0.15rem; font-size: 0.7rem; line-height: 1.45; }
+
+            /* Care in the details: 2 x 2 tiles, tap to open */
+            .honest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .honest .card { padding: 0.7rem 0.75rem; border-radius: 0.9rem; box-shadow: none; cursor: pointer; display: flex; flex-wrap: wrap; align-content: center; min-height: 3.4rem; }
+            .honest .card h3 { flex: 1 0 100%; font-size: 0.78rem; line-height: 1.3; }
+            .honest .card p { display: none; flex: 1 0 100%; font-size: 0.8rem; line-height: 1.6; }
+            .honest .card.open { grid-column: 1 / -1; cursor: default; }
+            .honest .card.open p { display: block; }
+            .honest .card.open h3 { font-size: 0.9rem; }
+
+            /* Privacy and data: tiles, tap to open */
+            .privacy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; padding: 0.75rem; }
+            .privacy .badge { grid-column: 1 / -1; justify-self: start; }
+            .p-item { padding: 0.7rem 0.75rem; border: 1px solid var(--border); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.6); cursor: pointer; min-width: 0; }
+            .p-item h3, .privacy .badge + .p-item h3 { margin: 0; font-size: 0.78rem; line-height: 1.3; }
+            .p-item > :not(h3) { display: none; }
+            .p-item.open { grid-column: 1 / -1; cursor: default; }
+            .p-item.open h3 { font-size: 0.9rem; }
+            .p-item.open > p, .p-item.open > ul { display: block; }
+            .p-item.open p, .p-item.open li { font-size: 0.82rem; line-height: 1.65; }
             .closing-card { align-items: flex-start; flex-direction: column; }
             .footer-in { flex-direction: column; align-items: flex-start; }
             .to-top span { display: none; }
@@ -512,6 +591,7 @@ LAYOUT NOTE
                     <p class="eyebrow">What it does</p>
                     <h2 id="featuresTitle">A calm home for <span>the whole trip.</span></h2>
                     <p>Trips-Manager joins the itinerary, the budget and the expense ledger in one place. The rules live in the app, so it tells you early when something cannot happen.</p>
+                    <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
                 </div>
 
                 <div class="feature-grid">
@@ -657,25 +737,35 @@ LAYOUT NOTE
                 <div class="card privacy">
                     <span class="badge">No account &middot; No ads &middot; No tracking</span>
 
-                    <h3>What the app stores</h3>
-                    <p>Your profile, trips, dates, budgets, expenses, planning items and itinerary plans live in <strong>TripsManagerData.json</strong> in the app's Documents folder. The file uses complete file protection, so the system guards it while the phone is locked.</p>
+                    <div class="p-item">
+                        <h3>What the app stores</h3>
+                        <p>Your profile, trips, dates, budgets, expenses, planning items and itinerary plans live in <strong>TripsManagerData.json</strong> in the app's Documents folder. The file uses complete file protection, so the system guards it while the phone is locked.</p>
+                    </div>
 
-                    <h3>Network requests</h3>
-                    <ul>
-                        <li>Exchange-rate requests send only currency codes and dates. They never include names, places, notes or amounts.</li>
-                        <li>Weather requests send coordinates only. The location fix is not written to disk.</li>
-                        <li>Place names can go to Apple's geocoder for the map and the weather lookup.</li>
-                        <li>Location is optional. When you allow it, one approximate fix supports the home-country suggestion and today's weather. The app does not track you in the background.</li>
-                    </ul>
+                    <div class="p-item">
+                        <h3>Network requests</h3>
+                        <ul>
+                            <li>Exchange-rate requests send only currency codes and dates. They never include names, places, notes or amounts.</li>
+                            <li>Weather requests send coordinates only. The location fix is not written to disk.</li>
+                            <li>Place names can go to Apple's geocoder for the map and the weather lookup.</li>
+                            <li>Location is optional. When you allow it, one approximate fix supports the home-country suggestion and today's weather. The app does not track you in the background.</li>
+                        </ul>
+                    </div>
 
-                    <h3>Reports and sharing</h3>
-                    <p>PDF reports and itinerary images leave the app only when you choose to save or share them. Reminders are scheduled on the phone. Depending on your notification settings, a trip name and its dates can show on the lock screen.</p>
+                    <div class="p-item">
+                        <h3>Reports and sharing</h3>
+                        <p>PDF reports and itinerary images leave the app only when you choose to save or share them. Reminders are scheduled on the phone. Depending on your notification settings, a trip name and its dates can show on the lock screen.</p>
+                    </div>
 
-                    <h3>No accounts or analytics</h3>
-                    <p>There is no app account, no app server, no advertising SDK and no third-party analytics. The app does not sync your trips through a service of its own. Device and iCloud backups follow your Apple Account settings.</p>
+                    <div class="p-item">
+                        <h3>No accounts or analytics</h3>
+                        <p>There is no app account, no app server, no advertising SDK and no third-party analytics. The app does not sync your trips through a service of its own. Device and iCloud backups follow your Apple Account settings.</p>
+                    </div>
 
-                    <h3>Your control</h3>
-                    <p>You can edit or delete any trip, expense, planning item or plan. Clear All Data removes every saved trip and keeps your profile and settings. Deleting the app removes its local data, apart from any backup you keep.</p>
+                    <div class="p-item">
+                        <h3>Your control</h3>
+                        <p>You can edit or delete any trip, expense, planning item or plan. Clear All Data removes every saved trip and keeps your profile and settings. Deleting the app removes its local data, apart from any backup you keep.</p>
+                    </div>
                 </div>
             </section>
 
@@ -750,11 +840,69 @@ LAYOUT NOTE
             </p>
         </div>
     </footer>
+    <div class="modal" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-panel">
+            <button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-text" id="modalText"></p>
+            <p class="modal-hint">Tap the cross or anywhere outside to close</p>
+        </div>
+    </div>
+
     <script>
-        /* Mobile: tap a feature tile to show or hide its description */
+        /* Mobile: tap a feature card to open a pop-up with its details */
         (function () {
             var mq = window.matchMedia('(max-width: 48rem)');
-            var tiles = document.querySelectorAll('.feature');
+            var modal = document.getElementById('featureModal');
+            var iconBox = document.getElementById('modalIcon');
+            var titleEl = document.getElementById('modalTitle');
+            var textEl = document.getElementById('modalText');
+            var closeBtn = modal.querySelector('.modal-close');
+            var lastTile = null;
+
+            function openModal(tile) {
+                var cs = getComputedStyle(tile);
+                var icon = tile.querySelector('.feature-icon svg');
+                iconBox.innerHTML = '';
+                if (icon) iconBox.appendChild(icon.cloneNode(true));
+                iconBox.style.setProperty('--m-color', cs.getPropertyValue('--feature-color'));
+                iconBox.style.setProperty('--m-bg', cs.getPropertyValue('--feature-bg'));
+                titleEl.textContent = tile.querySelector('h3').textContent;
+                textEl.textContent = tile.querySelector('p').textContent;
+                lastTile = tile;
+                modal.hidden = false;
+                document.body.classList.add('modal-open');
+                closeBtn.focus();
+            }
+            function closeModal() {
+                if (modal.hidden) return;
+                modal.hidden = true;
+                document.body.classList.remove('modal-open');
+                if (lastTile) lastTile.focus();
+            }
+
+            document.querySelectorAll('.feature').forEach(function (t) {
+                t.setAttribute('tabindex', '0');
+                t.setAttribute('role', 'button');
+                t.setAttribute('aria-haspopup', 'dialog');
+                t.addEventListener('click', function () { if (mq.matches) openModal(t); });
+                t.addEventListener('keydown', function (e) {
+                    if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(t); }
+                });
+            });
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function (e) { if (!e.target.closest('.modal-panel')) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+            if (mq.addEventListener) mq.addEventListener('change', function () { if (!mq.matches) closeModal(); });
+        })();
+    </script>
+
+    <script>
+        /* Mobile: tap a tile (care, privacy) to show or hide its details */
+        (function () {
+            var mq = window.matchMedia('(max-width: 48rem)');
+            var tiles = document.querySelectorAll('.honest .card, .p-item');
             function toggle(t) {
                 if (!mq.matches) return;
                 var open = t.classList.toggle('open');
