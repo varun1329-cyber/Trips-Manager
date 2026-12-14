@@ -383,6 +383,32 @@ LAYOUT NOTE
             .hero-actions { flex-direction: column; }
             .hero-actions .btn { width: 100%; }
             .feature-grid, .steps, .honest { gap: 0.65rem; }
+
+            /* phones: hide Home pill in the nav */
+            .site-nav a[href="/"] { display: none; }
+
+            /* What it does: compact tiles so all 12 fit one screen; tap a tile for details */
+            .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .feature { align-items: center; gap: 0.55rem; padding: 0.55rem 0.6rem; border-radius: 0.9rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+            .feature-icon { flex-basis: 2rem; width: 2rem; height: 2rem; border-radius: 0.6rem; }
+            .feature-icon svg { width: 1.05rem; height: 1.05rem; }
+            .feature h3 { font-size: 0.76rem; line-height: 1.3; }
+            .feature p { display: none; font-size: 0.8rem; line-height: 1.55; }
+            .feature.open { grid-column: 1 / -1; align-items: flex-start; cursor: default; }
+            .feature.open h3 { font-size: 0.9rem; }
+            .feature.open p { display: block; }
+
+            /* The screens: phone frame on the left, the four cards beside it */
+            .screens { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 0.7rem; align-items: center; }
+            .screens-visual { order: 0; max-width: none; margin: 0; }
+            .screens-visual .phone { width: 100% !important; max-width: 9rem; padding: 0.25rem; border-radius: 1.4rem; }
+            .screens-visual .phone-screen { border-radius: 1.15rem; }
+            .screens-visual .art-caption { margin-block-start: 0.5rem; font-size: 0.65rem; }
+            .screens-list { gap: 0.4rem; }
+            .screens-list li { grid-template-columns: 1.15rem minmax(0, 1fr); gap: 0.4rem; padding: 0.5rem 0.55rem; border-radius: 0.8rem; }
+            .screens-list .mark { width: 1.15rem; height: 1.15rem; font-size: 0.6rem; }
+            .screens-list h3 { font-size: 0.74rem; line-height: 1.25; }
+            .screens-list p { margin-block-start: 0.1rem; font-size: 0.66rem; line-height: 1.4; }
             .closing-card { align-items: flex-start; flex-direction: column; }
             .footer-in { flex-direction: column; align-items: flex-start; }
             .to-top span { display: none; }
@@ -724,5 +750,30 @@ LAYOUT NOTE
             </p>
         </div>
     </footer>
+    <script>
+        /* Mobile: tap a feature tile to show or hide its description */
+        (function () {
+            var mq = window.matchMedia('(max-width: 48rem)');
+            var tiles = document.querySelectorAll('.feature');
+            function toggle(t) {
+                if (!mq.matches) return;
+                var open = t.classList.toggle('open');
+                t.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            tiles.forEach(function (t) {
+                t.setAttribute('tabindex', '0');
+                t.setAttribute('aria-expanded', 'false');
+                t.addEventListener('click', function () { toggle(t); });
+                t.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(t); }
+                });
+            });
+            function sync() {
+                if (mq.matches) return;
+                tiles.forEach(function (t) { t.classList.remove('open'); });
+            }
+            if (mq.addEventListener) mq.addEventListener('change', sync);
+        })();
+    </script>
 </body>
 </html>
