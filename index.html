@@ -14,9 +14,8 @@ WHAT THIS PAGE IS
   page has one theme too and does not switch with the device setting.
 
 ASSETS
-  ./assets/trips-manager-icon.webp   square app icon
-  ./assets/trips-manager-hero.webp   globe, plane, money and route art
-  ./assets/trips-manager-home.webp   home screen, tall screenshot
+  ./AppIcon.jpeg                     square app icon
+  ./Home · All Scenarios (Light).png home screen, tall screenshot
 
 FACTS
   Taken from README.md, Project_Doc.md and AppStoreInfo.md for 1.0 (build 1.0).
@@ -168,17 +167,9 @@ FACTS
         .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.74rem; }
 
         .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; }
-        .art-card {
-            position: relative; overflow: hidden; width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 2rem;
-            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05), 0 26px 60px rgba(36, 80, 96, 0.18);
-            background: #fff;
-        }
-        .art-card img { width: 100%; height: auto; }
         .phone {
             position: relative; width: min(12rem, 44vw);
-            margin-block-start: -16%;
-            margin-inline-start: 4%; margin-inline-end: auto;
+            margin: 0 auto;
             padding: 0.4rem; border-radius: 2.1rem;
             background: #0d1012;
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -355,7 +346,6 @@ FACTS
             .lead, .tagline { margin-inline: auto; }
             .chips, .hero-actions { justify-content: center; }
             .hero-visual { max-width: 34rem; margin-inline: auto; }
-            .phone { margin-inline-start: 8%; margin-inline-end: auto; }
             .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .screens { grid-template-columns: minmax(0, 1fr); }
@@ -371,7 +361,6 @@ FACTS
             .footer-in { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 26rem) {
-            .phone { margin-block-start: -12%; }
             .header-cta { padding-inline: 0.8rem; font-size: 0.78rem; }
         }
 
@@ -444,9 +433,6 @@ FACTS
                 </div>
 
                 <div class="hero-visual">
-                    <figure class="art-card">
-                        <img src="./assets/trips-manager-hero.webp" alt="A globe with travel pins, a plane on a route and banknotes, the art that sets the Trips-Manager theme." width="1024" height="1024" fetchpriority="high">
-                    </figure>
                     <div class="phone" aria-hidden="true">
                         <div class="phone-screen">
                             <img src="./Home%20%C2%B7%20All%20Scenarios%20(Light).png" alt="" width="1206" height="2622">
