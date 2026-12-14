@@ -15,7 +15,7 @@ WHAT THIS PAGE IS
 
 ASSETS
   ./AppIcon.jpeg                      square app icon
-  ./Home · All Scenarios (Light).png  home screen, tall screenshot
+  ./Home_TripCard.png                 home screen, tall screenshot
 
 FACTS
   Taken from README.md, Project_Doc.md and AppStoreInfo.md for 1.0 (build 1.0).
@@ -107,15 +107,6 @@ FACTS
         .site-nav { display: flex; align-items: center; gap: 1.35rem; }
         .site-nav a { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
         .site-nav a:hover { color: var(--accent-strong); }
-        .header-cta {
-            display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap;
-            min-height: 2.6rem; padding: 0.45rem 1rem;
-            border-radius: 999px; background: var(--accent); color: #fff;
-            font-size: 0.82rem; font-weight: 650;
-            transition: background-color 0.2s, transform 0.15s;
-        }
-        .header-cta:hover { background: var(--accent-strong); }
-        .header-cta:active { transform: scale(0.97); }
 
         /* 4. HERO */
         .hero {
@@ -167,13 +158,6 @@ FACTS
         .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.74rem; }
 
         .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; }
-        .art-card {
-            position: relative; overflow: hidden; width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 2rem;
-            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05), 0 26px 60px rgba(36, 80, 96, 0.18);
-            background: #fff;
-        }
-        .art-card img { width: 100%; height: auto; }
         .phone {
             position: relative; width: min(12rem, 44vw);
             margin-block-start: -16%;
@@ -371,7 +355,6 @@ FACTS
         }
         @media (max-width: 26rem) {
             .phone { margin-block-start: -12%; }
-            .header-cta { padding-inline: 0.8rem; font-size: 0.78rem; }
         }
 
         /* 7. ACCESSIBILITY AND PRINT */
@@ -386,7 +369,7 @@ FACTS
         }
         @media print {
             body { background: #fff; }
-            .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing, .header-cta { display: none; }
+            .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing { display: none; }
             .section { padding-block: 1.2rem; }
             .card, .feature { box-shadow: none; break-inside: avoid; }
         }
@@ -414,9 +397,6 @@ FACTS
                 <a href="#faq">Questions</a>
             </nav>
 
-            <a class="header-cta" href="/support">
-                <span>Support</span>
-            </a>
         </div>
     </header>
 
@@ -443,12 +423,9 @@ FACTS
                 </div>
 
                 <div class="hero-visual">
-                    <figure class="art-card">
-                        <img src="./AppIcon.jpeg" alt="Trips-Manager app icon." width="1024" height="1024" fetchpriority="high">
-                    </figure>
                     <div class="phone" aria-hidden="true">
                         <div class="phone-screen">
-                            <img src="./Home%20%C2%B7%20All%20Scenarios%20(Light).png" alt="" width="1206" height="2622">
+                            <img src="./Home_TripCard.png" alt="" width="1206" height="2622">
                         </div>
                     </div>
                     <p class="art-caption">The home screen shows one trip card at a time, with budget progress and spending on the card.</p>
@@ -535,7 +512,7 @@ FACTS
                         <figure>
                             <div class="phone" style="width:min(17rem,68vw);margin:0;">
                                 <div class="phone-screen">
-                                    <img src="./Home%20%C2%B7%20All%20Scenarios%20(Light).png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
+                                    <img src="./Home_TripCard.png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
                                 </div>
                             </div>
                             <p class="art-caption">Home, with a trip in its grace day.</p>
@@ -634,7 +611,7 @@ FACTS
                     <h3>Your control</h3>
                     <p>You can edit or delete any trip, expense, planning item or plan. Clear All Data removes every saved trip and keeps your profile and settings. Deleting the app removes its local data, apart from any backup you keep.</p>
 
-                    <p class="policy-note">This page describes Trips-Manager 1.0. The published policy is at <a href="/privacy">the Trips-Manager Privacy Policy</a>. Help is at <a href="/support">Support</a>.</p>
+                    <p class="policy-note">This page describes Trips-Manager 1.0. The published policy is at <a href="/privacy">the Trips-Manager Privacy Policy</a>.</p>
                 </div>
             </section>
 
@@ -678,8 +655,8 @@ FACTS
                         <p>No. Trips-Manager is a native iPhone app for iOS 17.0 and later, and this page is only for information.</p>
                     </details>
                     <details>
-                        <summary>How do I get help?</summary>
-                        <p>Open the <a href="/support">support page</a>, or use Send Feedback in Settings to open a mail draft with your app version filled in.</p>
+                        <summary>Can I send feedback?</summary>
+                        <p>Use Send Feedback in Settings to open a mail draft with your app version filled in.</p>
                     </details>
                 </div>
             </section>
@@ -691,7 +668,6 @@ FACTS
                         <h2>Plan the trip. Keep the record.</h2>
                         <p>One theme, one data file, and the whole trip in your pocket.</p>
                     </div>
-                    <a class="btn" href="/support">Ask a question</a>
                 </div>
             </section>
         </div>
@@ -709,31 +685,6 @@ FACTS
                 <a href="/">Home</a> &middot;
                 <a href="#top">Back to top</a> &middot;
                 <a href="mailto:varun1329@icloud.com">Email</a> &middot;
-                <a href="/support">Support</a> &middot;
-                <a href="/privacy">Privacy</a>
-            </p>
-        </div>
-    </footer>
-</body>
-</html>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <a class="to-top" href="#top" aria-label="Back to the top of this page">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></svg>
-        <span>Top</span>
-    </a>
-
-    <footer class="site-footer">
-        <div class="wrap footer-in">
-            <p>&copy; 2026 Varun Patel &middot; Independent iOS Developer</p>
-            <p>
-                <a href="/">Home</a> &middot;
-                <a href="#top">Back to top</a> &middot;
-                <a href="mailto:varun1329@icloud.com">Email</a> &middot;
-                <a href="/support">Support</a> &middot;
                 <a href="/privacy">Privacy</a>
             </p>
         </div>
